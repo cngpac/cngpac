@@ -89,26 +89,28 @@ If `changenote-customizations` defines a create command, use it. Otherwise detec
 
 - **pnpm** — `pnpm-lock.yaml` exists or `packageManager` begins with `pnpm@`:
   ```sh
-  pnpm exec cngpac change <bump> "<title>"
+  pnpm exec cngpac change <bump> '<title>'
   ```
 - **npm** — `package-lock.json`/`npm-shrinkwrap.json` exists or `packageManager` begins with `npm@`:
   ```sh
-  npm exec -- cngpac change <bump> "<title>"
+  npm exec -- cngpac change <bump> '<title>'
   ```
 - **bun** — `bun.lockb`/`bun.lock` exists or `packageManager` begins with `bun@`:
   ```sh
-  bun x cngpac change <bump> "<title>"
+  bun x cngpac change <bump> '<title>'
   ```
 - **Fallback** — no matching indicator:
   ```sh
-  npx cngpac change <bump> "<title>"
+  npx cngpac change <bump> '<title>'
   ```
 
 Check `package.json`'s `packageManager` field first, then fall back to the lockfile. If multiple lockfiles match and `packageManager` is absent, ask the user which package manager to use.
 
-Prefer the local CLI. If it is not installed, fall back to `npx cngpac change <bump> "<title>"`.
+Prefer the local CLI. If it is not installed, fall back to `npx cngpac change <bump> '<title>'`.
 
 Replace `<bump>` with `patch`, `minor`, or `major`, and `<title>` with the change title.
+
+Keep the title in single quotes: inside double quotes the shell runs backticked text as a command and drops it from the title. Write an apostrophe in the title as `'\''`.
 
 A new file is created at `.changenotes/<generated-name>.md` with this structure:
 

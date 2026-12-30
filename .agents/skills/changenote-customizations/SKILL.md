@@ -22,5 +22,5 @@ pnpm run build
 Then create the changenote with the local build:
 
 ```sh
-node dist/bin.mjs change <bump> "<title>"
+node dist/bin.mjs change <bump> '<title>'
 ```

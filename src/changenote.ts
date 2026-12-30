@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import { basename, join } from "node:path";
 import { glob } from "glob";
-import type { Heading, Root, Text } from "mdast";
+import type { Heading, Root } from "mdast";
 import remarkFrontmatter from "remark-frontmatter";
 import remarkParse from "remark-parse";
 import remarkStringify from "remark-stringify";
@@ -83,8 +83,15 @@ export function parse(content: string): ChangenoteMarkdown {
       const heading = node as Heading;
       if (heading.depth === 1) {
         title = heading.children
-          .filter((c): c is Text => c.type === "text")
-          .map((c) => c.value)
+          .map((c) =>
+            c.type === "text"
+              ? c.value
+              : // Keep inline markdown (code, links, emphasis) as written
+                markdownContent.slice(
+                  c.position?.start.offset,
+                  c.position?.end.offset,
+                ),
+          )
           .join("");
         titleNodeIdx = i;
         break;

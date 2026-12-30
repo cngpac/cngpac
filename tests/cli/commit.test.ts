@@ -63,6 +63,20 @@ describe("commit command", () => {
     expect(mockGitOps.commit).toHaveBeenCalledWith("fix: resolve crash");
   });
 
+  it("preserves inline markdown in the title", async () => {
+    const title =
+      "fix(cli): handle `--push` with **bold** and [link](https://x.y)";
+    writeChangenoteFile(tmpDir, { id: "inline-note", title });
+    mockGitOps.getStagedFiles.mockResolvedValue([
+      ".changenotes/inline-note.md",
+    ]);
+
+    const commitCommand = await getCommitCommand();
+    await commitCommand({});
+
+    expect(mockGitOps.commit).toHaveBeenCalledWith(title);
+  });
+
   it("exits with error when unstaged changenotes exist", async () => {
     writeChangenoteFile(tmpDir, { id: "unstaged-note" });
     mockGitOps.getUnstagedFiles.mockResolvedValue([
