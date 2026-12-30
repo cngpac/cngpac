@@ -19,7 +19,7 @@
 This is **cngpac**. A highly configurable package release manager. It automates tracking changes, changelog generation, versioning, npm publishing, and GitHub releases through a plugin-based pipeline.
 
 - **Language**: TypeScript
-- **Runtime**: Node.js >= 24.14.0
+- **Runtime**: Node.js >= 26.13.0
 - **Package manager**: pnpm
 - **License**: Apache-2.0
 - **Repository**: `github.com/cngpac/cngpac`

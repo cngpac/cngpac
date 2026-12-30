@@ -9,7 +9,7 @@ Set up Cngpac and ship your first release in under a minute.
 
 ## Prerequisites
 
-- Node.js >= 24
+- Node.js >= 26.13.0
 - A published npm package with a `package.json`
 - A GitHub repository
 
