@@ -230,6 +230,8 @@ interface CngpacConfig {
 │   └── releasers/
 │       └── github.ts           # GitHub release plugin
 ├── tests/
+│   ├── build.test.ts           # Build runner tests
+│   ├── changenote.test.ts      # Changenote reading tests
 │   ├── cli/                    # One test file per CLI command
 │   │   ├── change.test.ts
 │   │   ├── commit.test.ts

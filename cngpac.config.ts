@@ -1,5 +1,5 @@
-import { cp, readFile, rm, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { cp, glob, readFile, rm, writeFile } from "node:fs/promises";
+import { join, resolve } from "node:path";
 import {
   createChangelogGenerator,
   createChangelogSaver,
@@ -9,7 +9,6 @@ import {
   type DirtyFileAbsPath,
   defineConfig,
 } from "cngpac";
-import { glob } from "glob";
 
 export default defineConfig({
   package: "package.json",
@@ -41,12 +40,8 @@ export default defineConfig({
       versionsInfo.latest.label = `Latest - ${versionBump.newVersion}`;
       await writeFile(versionsInfoPath, JSON.stringify(versionsInfo, null, 2));
 
-      const files = await glob("**/*", {
-        cwd: dest,
-        nodir: true,
-        absolute: true,
-      });
-      return [...files, versionsInfoPath] as unknown as DirtyFileAbsPath[];
+      const files = await listFiles(dest);
+      return [...files, versionsInfoPath] as DirtyFileAbsPath[];
     },
   ],
   formatters: [
@@ -64,3 +59,13 @@ export default defineConfig({
     }),
   ],
 });
+
+async function listFiles(dir: string): Promise<string[]> {
+  const files: string[] = [];
+  for await (const entry of glob("**/*", { cwd: dir, withFileTypes: true })) {
+    if (!entry.isDirectory()) {
+      files.push(resolve(entry.parentPath, entry.name));
+    }
+  }
+  return files;
+}

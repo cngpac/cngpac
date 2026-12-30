@@ -1,6 +1,5 @@
 import fs from "node:fs/promises";
 import { basename, join } from "node:path";
-import { glob } from "glob";
 import type { Heading, Root } from "mdast";
 import remarkFrontmatter from "remark-frontmatter";
 import remarkParse from "remark-parse";
@@ -219,12 +218,9 @@ export function parseChangenoteContent(
 export async function readChangenotes(
   changenotesDir: string,
 ): Promise<Changenote[]> {
-  const pattern = join(changenotesDir, "*.md");
-  const files = await glob(pattern);
-
   const changenotes: Changenote[] = [];
-  for (const file of files) {
-    changenotes.push(await parseChangenotefile(file));
+  for await (const file of fs.glob("*.md", { cwd: changenotesDir })) {
+    changenotes.push(await parseChangenotefile(join(changenotesDir, file)));
   }
 
   return changenotes;
