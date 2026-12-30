@@ -260,7 +260,6 @@ Here's a full production config from the Cngpac project itself:
 ```ts
 import { cp, rm } from "node:fs/promises";
 import { join } from "node:path";
-import { glob } from "glob";
 import {
   createChangelogGenerator,
   createChangelogSaver,
