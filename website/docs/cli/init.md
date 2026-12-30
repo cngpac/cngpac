@@ -33,12 +33,14 @@ npx cngpac init
 
 The command auto-detects your package manager from `npm_config_user_agent` and configures the CI workflow accordingly:
 
-| Package Manager | Install Command                  | Runtime Action          |
-| --------------- | -------------------------------- | ----------------------- |
-| npm             | `npm ci`                         | `actions/setup-node@v6` |
-| pnpm            | `pnpm install --frozen-lockfile` | `actions/setup-node@v6` |
-| yarn            | `yarn install --frozen-lockfile` | `actions/setup-node@v6` |
-| bun             | `bun install --frozen-lockfile`  | `oven-sh/setup-bun@v2`  |
+| Package Manager | Install Command                  | Runtime Action                                  |
+| --------------- | -------------------------------- | ----------------------------------------------- |
+| npm             | `npm ci`                         | `actions/setup-node@v6`                         |
+| pnpm            | `pnpm install --frozen-lockfile` | `actions/setup-node@v6`                         |
+| yarn            | `yarn install --frozen-lockfile` | `actions/setup-node@v6`                         |
+| bun             | `bun install --frozen-lockfile`  | `oven-sh/setup-bun@v2`, `actions/setup-node@v6` |
+
+The workflow sets up Node.js 26 for every package manager, including bun, because `npx cngpac` runs on Node.js.
 
 ## Behavior
 

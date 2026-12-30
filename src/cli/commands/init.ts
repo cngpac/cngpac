@@ -68,11 +68,17 @@ export async function initCommand(): Promise<void> {
     pnpm: "pnpm install --frozen-lockfile",
     bun: "bun install --frozen-lockfile",
   };
+  // `npx cngpac` runs on Node.js, so every package manager needs it set up
+  const setupNode = `actions/setup-node@v6
+        with:
+          node-version: 26`;
   const runtimeActions: Record<PackageManager, string> = {
-    npm: "actions/setup-node@v6",
-    yarn: "actions/setup-node@v6",
-    pnpm: "actions/setup-node@v6",
-    bun: "oven-sh/setup-bun@v2",
+    npm: setupNode,
+    yarn: setupNode,
+    pnpm: setupNode,
+    bun: `oven-sh/setup-bun@v2
+      - name: Setup Node.js
+        uses: ${setupNode}`,
   };
 
   await writeTemplate(

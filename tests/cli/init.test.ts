@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { parse as parseYaml } from "yaml";
 import { writePackageJson } from "../helpers/fixtures";
 import {
   cleanupTempDir,
@@ -146,6 +147,41 @@ describe("init command", () => {
     );
     expect(workflowContent).toContain("pnpm install --frozen-lockfile");
   });
+
+  it.each(["npm", "yarn", "pnpm", "bun"])(
+    "sets up Node.js 26 in the workflow for %s",
+    async (pm) => {
+      vi.stubEnv("npm_config_user_agent", `${pm}/1.0.0`);
+      vi.resetModules();
+
+      writePackageJson(tmpDir, {
+        repository: {
+          type: "git",
+          url: "git+https://github.com/test-owner/test-repo.git",
+        },
+      });
+
+      const { initCommand } = await import("../../src/cli/commands/init");
+      await initCommand();
+
+      const workflow = parseYaml(
+        fs.readFileSync(
+          join(tmpDir, ".github", "workflows", "version.yml"),
+          "utf-8",
+        ),
+      );
+      const steps: { uses?: string }[] = workflow.jobs.version.steps;
+      expect(steps).toContainEqual(
+        expect.objectContaining({
+          uses: "actions/setup-node@v6",
+          with: { "node-version": 26 },
+        }),
+      );
+      expect(steps.some((s) => s.uses === "oven-sh/setup-bun@v2")).toBe(
+        pm === "bun",
+      );
+    },
+  );
 
   it("handles user cancellation at owner prompt", async () => {
     writePackageJson(tmpDir); // no repo field
