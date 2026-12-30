@@ -2,10 +2,8 @@ import { defineConfig } from "tsdown";
 import pkg from "../../package.json" with { type: "json" };
 
 export default defineConfig({
-  entry: "index.ts",
-  outputOptions: {
-    file: "../../dist/bin.mjs",
-  },
+  entry: { bin: "index.ts" },
+  outDir: "../../dist",
   format: "esm",
   platform: "node",
   shims: true,

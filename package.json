@@ -80,7 +80,7 @@
     "remark-rehype": "^11.1.2",
     "remark-stringify": "^11.0.0",
     "simple-git": "^3.35.2",
-    "tsdown": "^0.21.7",
+    "tsdown": "^0.23.13",
     "typescript": "^6.0.2",
     "unified": "^11.0.5",
     "vitest": "^4.1.4",
