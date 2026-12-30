@@ -45,7 +45,7 @@
   },
   "scripts": {
     "format": "biome format --write && oxfmt **/*.{md,yml,yaml,css}",
-    "format:check": "biome format && oxfmt --check **/*.{md,yml,yaml,css}",
+    "format-dry": "biome format && oxfmt --check **/*.{md,yml,yaml,css}",
     "lint": "biome lint --write",
     "typecheck-src": "tsc --noEmit --project tsconfig.json",
     "typecheck-cli": "tsc --noEmit --project src/cli/tsconfig.json",
@@ -63,7 +63,7 @@
     "semver": "^7.7.4"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.11",
+    "@biomejs/biome": "^2.6.12",
     "@clack/prompts": "^1.2.0",
     "@octokit/rest": "^22.0.1",
     "@prettier/plugin-xml": "^3.4.2",
@@ -75,7 +75,7 @@
     "glob": "^13.0.6",
     "localstorage-polyfill": "^1.0.1",
     "open": "^11.0.0",
-    "oxfmt": "^0.44.0",
+    "oxfmt": "^0.85.0",
     "prettier": "^3.8.1",
     "rehype-stringify": "^10.0.1",
     "remark-frontmatter": "^5.0.0",
