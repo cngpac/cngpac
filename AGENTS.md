@@ -243,6 +243,8 @@ interface CngpacConfig {
 │   └── helpers/
 │       ├── fixtures.ts         # File creation helpers for tests
 │       └── setup.ts            # Temp dirs, mocks, test utilities
+├── scripts/
+│   └── test-dist.mjs           # Checks that the built package loads
 ├── templates/                  # Templates for `init` command
 │   ├── cngpac.config.ts        # Config file template
 │   └── version.yml             # GitHub Actions workflow template
@@ -318,6 +320,7 @@ This project uses itself for releases. The config is at `cngpac.config.ts`:
 ```sh
 pnpm test                    # all tests, single run
 pnpm test:watch              # watch mode
+pnpm build && pnpm test-dist # check the built package loads (tests only cover src/)
 npx vitest run tests/cli/change.test.ts  # single file
 ```
 

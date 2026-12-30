@@ -8,6 +8,7 @@
   "files": {
     "includes": [
       "*.{ts,mts,json}",
+      "scripts/*.mjs",
       "src/*.{ts,json}",
       "src/**/*.{ts,json}",
       "{.changenotes,tests,website}/*.{ts,json}",

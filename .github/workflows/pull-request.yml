@@ -69,5 +69,8 @@ jobs:
       - name: Build
         run: pnpm run build
 
+      - name: Check built package loads
+        run: pnpm run test-dist
+
       - name: Run tests
         run: pnpm test

@@ -56,6 +56,7 @@
     "build": "npm run build-src && npm run build-cli",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test-dist": "node scripts/test-dist.mjs",
     "web": "cd website && npm run start",
     "this": "node ./dist/bin.mjs"
   },

@@ -26,6 +26,8 @@ jobs:
         run: pnpm install --frozen-lockfile --filter='cngpac'
       - name: Build package
         run: npm run build
+      - name: Check built package loads
+        run: npm run test-dist
       - name: Version
         run: node dist/bin.mjs version --commit --tag --push --publish --release
         env:
