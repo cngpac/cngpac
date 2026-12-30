@@ -11,6 +11,7 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/cngpac"><img src="https://img.shields.io/npm/v/cngpac?color=f43f5e&label=npm" alt="npm version" /></a>
   <a href="https://www.npmjs.com/package/cngpac"><img src="https://img.shields.io/npm/dw/cngpac?color=10b981&label=downloads" alt="weekly downloads" /></a>
+  <a href="https://socket.dev/npm/package/cngpac"><img src="https://badge.socket.dev/npm/package/cngpac" alt="Socket score" /></a>
   <a href="https://github.com/cngpac/cngpac/blob/main/LICENSE"><img src="https://img.shields.io/github/license/cngpac/cngpac?color=06b6d4" alt="license" /></a>
   <a href="https://cngpac.dev"><img src="https://img.shields.io/badge/docs-cngpac.dev-2563eb" alt="docs" /></a>
 </p>
