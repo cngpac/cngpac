@@ -1,6 +1,6 @@
 import { execSync } from "node:child_process";
 import { dirname } from "node:path";
-import * as semver from "semver";
+import parse from "semver/functions/parse.js";
 import type { PublisherPlugin } from "../types";
 
 export interface NpmPublisherOptions {
@@ -36,7 +36,7 @@ export function createNpmPublisher(
 
     if (provenance) publishArgs.push("--provenance");
 
-    const ver = semver.parse(versionBump.newVersion);
+    const ver = parse(versionBump.newVersion);
     if (ver?.prerelease?.length) {
       const tag = String(ver.prerelease[0]);
       publishArgs.push("--tag", tag);

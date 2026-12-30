@@ -1,4 +1,8 @@
-import * as semver from "semver";
+// Import single functions: the full "semver" entry has circular requires that
+// crash at load time once bundled into dist/
+import inc from "semver/functions/inc.js";
+import prerelease from "semver/functions/prerelease.js";
+import valid from "semver/functions/valid.js";
 import { readPkg } from "./pkg";
 import type {
   BumpType,
@@ -41,7 +45,7 @@ export async function calculateVersionBump(
   const currentVersion = pkgJson.version;
   const packageName = pkgJson.name;
 
-  if (!currentVersion || !semver.valid(currentVersion)) {
+  if (!currentVersion || !valid(currentVersion)) {
     throw new Error(
       `Package "${packageName}" has invalid version: ${currentVersion}`,
     );
@@ -57,25 +61,21 @@ export async function calculateVersionBump(
 
   if (releaseConfig?.type === "prerelease") {
     const tag = releaseConfig.tag;
-    const pre = semver.prerelease(currentVersion);
+    const pre = prerelease(currentVersion);
     // If already a prerelease with the same tag, just increment the prerelease number
     if (pre && pre[0] === tag) {
-      newVersion = semver.inc(currentVersion, "prerelease", tag);
+      newVersion = inc(currentVersion, "prerelease", tag);
     } else {
-      newVersion = semver.inc(currentVersion, `pre${bump}`, tag);
+      newVersion = inc(currentVersion, `pre${bump}`, tag);
     }
   } else if (
     releaseConfig?.type === "prepatch" ||
     releaseConfig?.type === "preminor" ||
     releaseConfig?.type === "premajor"
   ) {
-    newVersion = semver.inc(
-      currentVersion,
-      releaseConfig.type,
-      releaseConfig.tag,
-    );
+    newVersion = inc(currentVersion, releaseConfig.type, releaseConfig.tag);
   } else {
-    newVersion = semver.inc(currentVersion, bump);
+    newVersion = inc(currentVersion, bump);
   }
 
   if (!newVersion) {

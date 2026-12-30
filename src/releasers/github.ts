@@ -1,5 +1,5 @@
 import { Octokit } from "@octokit/rest";
-import * as semver from "semver";
+import parse from "semver/functions/parse.js";
 import type { ReleaserPlugin } from "../types";
 
 export interface GitHubReleaserOptions {
@@ -41,8 +41,7 @@ export function createGitHubReleaser(
       name: name,
       body: changelog,
       draft: false,
-      prerelease:
-        semver.parse(versionBump.newVersion)?.prerelease?.length !== 0,
+      prerelease: parse(versionBump.newVersion)?.prerelease?.length !== 0,
     });
   };
 }
