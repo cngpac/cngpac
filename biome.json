@@ -15,7 +15,8 @@
       "website/{blog,docs,src}/**/*.{ts,tsx,js,cjs,json}",
       "!website/docs/api/**/*",
       "!src/cli/templates",
-      ".vscode/*"
+      ".vscode/*",
+      "logo.svg"
     ],
     "ignoreUnknown": true
   },
@@ -32,6 +33,14 @@
   "json": {
     "parser": {
       "allowTrailingCommas": true
+    }
+  },
+  "html": {
+    "formatter": {
+      "enabled": true
+    },
+    "linter": {
+      "enabled": false
     }
   },
   "assist": {
